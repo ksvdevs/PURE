@@ -5,15 +5,26 @@ title: Home
 template: home
 author: 06ac68ab-d29f-41e9-9b9a-dd4da3996484
 updated_by: 06ac68ab-d29f-41e9-9b9a-dd4da3996484
-updated_at: 1796222275
+updated_at: 1796405685
 block_types:
   -
     id: m7ap00pr
     template:
       code: |-
+        <section class="vrin-christmas-banner" aria-label="Saludo navideño">
+          <div class="vrin-christmas-greeting">
+            <div class="vrin-christmas-greeting__text">
+              <span class="vrin-christmas-greeting__ornament" aria-hidden="true">✦</span>
+              <span>El Vicerrectorado de Investigación les desea una <strong>Feliz Navidad</strong></span>
+              <span class="vrin-christmas-greeting__ornament" aria-hidden="true">✦</span>
+            </div>
+          </div>
+        </section>
+
         <!--======= SECCIÓN  CARRUSEL CONVOCATORIAS ============-->
         <section id="convocatorias-relevantes" class="convocatorias-section"
                  aria-roledescription="carrusel" aria-label="Convocatorias destacadas">
+          <div class="vrin-christmas-snow" aria-hidden="true"></div>
             <!-- Botón flotante de Facebook -->
           <a href="https://www.facebook.com/unambaoficial" class="floating-social-facebook" target="_blank" aria-label="Síguenos en Facebook">
             <i class="fa fa-facebook"></i>
@@ -166,7 +177,7 @@ block_types:
 
                       <div class="plat-card plat-active">
                         <div class="plat-icon">
-                          <img src="/assets/vrin/observatoriov.png" alt="Observatorio">
+                          <img src="/assets/observatoriov.png" alt="Observatorio">
                         </div>
                         <h3 class="plat-name">Observatorio</h3>
                         <p class="plat-desc">Monitoreo en Proyectos de Investigación Docente y Tesis de Estudiantes</p>
@@ -175,7 +186,7 @@ block_types:
 
                       <div class="plat-card">
                         <div class="plat-icon">
-                          <img src="/assets/vrin/repositorio.png" alt="Repositorio Institucional">
+                          <img src="/assets/repositorio.png" alt="Repositorio Institucional">
                         </div>
                         <h3 class="plat-name">Repositorio Institucional</h3>
                         <p class="plat-desc">Repositorio institucional de la UNAMBA (Tesis, revistas, libros y Series)</p>
@@ -184,7 +195,7 @@ block_types:
 
                       <div class="plat-card plat-active">
                         <div class="plat-icon">
-                          <img src="/assets/vrin/pure.png" alt="PURE">
+                          <img src="/assets/pure.png" alt="PURE">
                         </div>
                         <h3 class="plat-name">PURE</h3>
                         <p class="plat-desc">Plataforma de gestión de investigación (publicaciones, proyectos y más)</p>
@@ -193,7 +204,7 @@ block_types:
 
                       <div class="plat-card">
                         <div class="plat-icon">
-                          <img src="/assets/vrin/micaelas.png" alt="Fondo Editorial">
+                          <img src="/assets/micaelas.png" alt="Fondo Editorial">
                         </div>
                         <h3 class="plat-name">Fondo Editorial</h3>
                         <p class="plat-desc">Publicación y difusión de obras académicas, científicas y culturales</p>
@@ -202,7 +213,7 @@ block_types:
 
                       <div class="plat-card plat-active">
                         <div class="plat-icon">
-                          <img src="/assets/vrin/revistas.png" alt="Revistas Científicas">
+                          <img src="/assets/revistas.png" alt="Revistas Científicas">
                         </div>
                         <h3 class="plat-name">Revistas Científicas</h3>
                         <p class="plat-desc">Revistas científicas y académicas de la UNAMBA con periodicidad</p>
@@ -211,7 +222,7 @@ block_types:
 
                       <div class="plat-card">
                         <div class="plat-icon">
-                          <img src="/assets/vrin/turniting.png" alt="Turnitin">
+                          <img src="/assets/turniting.png" alt="Turnitin">
                         </div>
                         <h3 class="plat-name">Turnitin</h3>
                         <p class="plat-desc">Software docente para verificar la originalidad en trabajos académicos</p>
@@ -220,7 +231,7 @@ block_types:
 
                       <div class="plat-card plat-active">
                         <div class="plat-icon">
-                          <img src="/assets/vrin/grupo.png" alt="Grupos de Investigación">
+                          <img src="/assets/grupo.png" alt="Grupos de Investigación">
                         </div>
                         <h3 class="plat-name">Grupos de Investigación</h3>
                         <p class="plat-desc">Equipos de colaboradores inscritos en las diferentes áreas de estudio</p>
