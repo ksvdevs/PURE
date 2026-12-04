@@ -16,7 +16,13 @@ block_types:
     id: lkf66ib4
     template:
       code: |-
-        <div class="renacyt-header text-center">
+        <nav class="grupos-breadcrumb" aria-label="Migas de pan">
+            <ol class="grupos-breadcrumb__list">
+                <li class="grupos-breadcrumb__item"><a href="/">Inicio</a></li>
+                <li class="grupos-breadcrumb__item" aria-current="page">Docentes Investigadores</li>
+            </ol>
+        </nav>
+        <div class="renacyt-header vrin-container">
             <h1 class="renacyt-main-title">Docentes Investigadores</h1>
             <p class="renacyt-subtitle">
                 Aquí encontrarás a los docentes que, con su quehacer, contribuyen a la generación de nuevo conocimiento desde la Investigación, la Innovación y la Creación.

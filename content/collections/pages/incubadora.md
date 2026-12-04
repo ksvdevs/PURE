@@ -13,7 +13,7 @@ block_types:
     id: lkc3kwq7
     nombre_completo: 'Dr. Elio Nolasco Carbajal'
     cargo_direccion: 'Director de Incubadora de Empresas'
-    correo: INCUBADORASDEEMPRESAS@UNAMBA.EDU.PE
+    correo: incubadorasdeempresas@unamba.edu.pe
     direccion_oficina: '2° PISO DE LA BIBLIOTECA GENERAL.'
     horario: '8:00 A.M. – 1:00 PM. Y 2:00 PM. – 3:30 PM.'
     imagen: direcciones/incubadora/elio.jpeg
@@ -92,9 +92,6 @@ block_types:
                 </div>
                 {{ /if }}
               </div>
-              {{ if correo }}
-              <a class="dir-btn-contacto" href="mailto:{{ correo }}">Contactar Dirección <i class="fa fa-chevron-right" aria-hidden="true"></i></a>
-              {{ /if }}
             </article>
 
             <article class="dir-card reveal" aria-label="Horario de atención">

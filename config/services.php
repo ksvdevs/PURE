@@ -31,4 +31,10 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    'libreoffice' => [
+        'binary' => env('LIBREOFFICE_BINARY', PHP_OS_FAMILY === 'Windows'
+            ? 'C:\\Program Files\\LibreOffice\\program\\soffice.exe'
+            : 'soffice'),
+    ],
+
 ];

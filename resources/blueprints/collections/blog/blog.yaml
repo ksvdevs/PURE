@@ -19,39 +19,36 @@ tabs:
           -
             handle: direccion_o_vrin
             field:
-              input_type: text
-              antlers: false
               type: text
               display: Direccion_O_VRIN
-              listable: hidden
-              instructions_position: above
-              visibility: visible
-              hide_display: false
               validate:
                 - required
           -
             handle: autor
             field:
-              mode: select
               type: users
               display: Autor
-              listable: hidden
-              instructions_position: above
-              visibility: visible
-              hide_display: false
               default:
                 - 06ac68ab-d29f-41e9-9b9a-dd4da3996484
           -
             handle: template
             field:
-              hide_partials: true
-              blueprint: false
               type: template
               display: Template
-              listable: hidden
-              instructions_position: above
-              visibility: visible
-              hide_display: false
+          -
+            handle: tipo
+            field:
+              type: select
+              display: Tipo
+              options:
+                -
+                  key: 1
+                  value: Convocatoria
+                -
+                  key: 2
+                  value: Evento
+              validate:
+                - required
   sidebar:
     display: Sidebar
     sections:
@@ -67,18 +64,9 @@ tabs:
             handle: imagen_principal
             field:
               max_files: 1
-              mode: list
               container: assets
-              restrict: false
-              allow_uploads: true
-              show_filename: true
-              show_set_alt: true
               type: assets
               display: 'Imagen Principal'
-              listable: hidden
-              instructions_position: above
-              visibility: visible
-              hide_display: false
           -
             handle: date
             field:
@@ -87,83 +75,42 @@ tabs:
               default: now
               validate:
                 - required
-              instructions_position: above
-              listable: hidden
-              visibility: visible
-              mode: single
-              inline: false
-              full_width: false
-              columns: 1
-              rows: 1
-              time_enabled: false
-              time_seconds_enabled: false
-              hide_display: false
           -
             handle: documentos
             field:
-              mode: list
               container: assets
-              restrict: false
-              allow_uploads: true
-              show_filename: true
-              show_set_alt: true
               type: assets
               display: documentos
-              listable: hidden
-              instructions_position: above
-              visibility: visible
-              hide_display: false
           -
             handle: modal
             field:
               options:
                 si: 'Si, mostrar la publicación en el modal'
                 'no': 'No, no mostrar la publicación en el modal'
-              taggable: false
-              push_tags: false
-              multiple: false
-              clearable: false
-              searchable: true
-              cast_booleans: false
               type: select
               display: Modal
               instructions: 'Desea mostrar la publicación en el modal de la página de VRIN?'
-              listable: hidden
-              instructions_position: above
-              visibility: visible
-              replicator_preview: true
-              hide_display: false
           -
             handle: convocatoria
             field:
               options:
                 si: 'Si, la publicación es relevante'
                 'no': 'No, la publicación no es tan relevante'
-              taggable: false
-              push_tags: false
-              multiple: false
-              clearable: false
-              searchable: true
-              cast_booleans: false
               type: select
               display: Convocatoria
               instructions: 'Desea que esta publicación se muestre como relevante en la parte de convocatorias?'
-              listable: hidden
-              instructions_position: above
-              visibility: visible
-              replicator_preview: true
-              hide_display: false
           -
             handle: descripcion
             field:
-              input_type: text
-              antlers: false
               type: text
               display: Descripcion
               instructions: 'Ingrese una breve descripción de la publicación para mostrarlo en el apartado de convocatorias.'
-              listable: hidden
-              instructions_position: above
-              visibility: visible
-              replicator_preview: true
-              hide_display: false
+          -
+            handle: parent
+            field:
+              max_items: 1
+              collections:
+                - blog
+              type: entries
+              display: Parent
 title: Blog

@@ -36,6 +36,20 @@ tabs:
             field:
               type: date
               display: 'Fecha de aprobación'
+          -
+            handle: docente_investigador_anexo_1
+            field:
+              type: link
+              display: 'Anexo 1 · Solicitud de incorporación docente investigador'
+              instructions: 'Seleccione el archivo Word desde Assets o pegue el enlace del Anexo 1.'
+              container: assets
+          -
+            handle: docente_investigador_anexo_2
+            field:
+              type: link
+              display: 'Anexo 2 · Declaración jurada'
+              instructions: 'Seleccione el archivo Word desde Assets o pegue el enlace del Anexo 2.'
+              container: assets
   sidebar:
     display: Sidebar
     sections:

@@ -2250,7 +2250,7 @@ if (document.readyState === 'loading') {
       'IV': { label: 'Nivel IV', color: '#c8b088' },
       'V': { label: 'Nivel V', color: '#a67c52' },
       'VI': { label: 'Nivel VI', color: '#2c2c2c' },
-      'VII': { label: 'Nivel VII', color: '#1e7a9e' },
+      'VII': { label: 'Nivel VII', color: '#1D2774' },
       'ID': { label: 'Investigador Distinguido', color: '#8a93a3' }
     };
 
@@ -2262,7 +2262,7 @@ if (document.readyState === 'loading') {
       'IV':  { text: '#a67c52', bg: '#f9efe4' },
       'V':   { text: '#1a7a4a', bg: '#e8f5ee' },
       'VI':  { text: '#3a3a3a', bg: '#ececec' },
-      'VII': { text: '#1e7a9e', bg: '#e6f2f7' },
+      'VII': { text: '#1D2774', bg: '#eef0f8' },
       'ID':  { text: '#6b7280', bg: '#f1f2f4' }
     };
 
@@ -2699,7 +2699,7 @@ if (document.readyState === 'loading') {
           <![endif]-->
           <style>
             table { border-collapse: collapse; font-family: 'Segoe UI', Arial, sans-serif; font-size: 11pt; }
-            th { background-color: #0F3073; color: #ffffff; font-weight: bold; text-align: left; height: 35px; border: 1px solid #cbd5e1; }
+            th { background-color: #1D2774; color: #ffffff; font-weight: bold; text-align: left; height: 35px; border: 1px solid #cbd5e1; }
             td { vertical-align: middle; height: 28px; }
           </style>
           </head>
@@ -2715,12 +2715,12 @@ if (document.readyState === 'loading') {
             </colgroup>
             <thead>
               <tr>
-                <th style="text-align: center; padding: 8px; border: 1px solid #0f3073;">CÓDIGO RENACYT</th>
-                <th style="padding: 8px; border: 1px solid #0f3073;">INVESTIGADOR</th>
-                <th style="padding: 8px; border: 1px solid #0f3073;">CORREO</th>
-                <th style="padding: 8px; border: 1px solid #0f3073;">FACULTAD</th>
-                <th style="text-align: center; padding: 8px; border: 1px solid #0f3073;">NIVEL</th>
-                <th style="text-align: center; padding: 8px; border: 1px solid #0f3073;">ESTADO</th>
+                <th style="text-align: center; padding: 8px; border: 1px solid #1D2774;">CÓDIGO RENACYT</th>
+                <th style="padding: 8px; border: 1px solid #1D2774;">INVESTIGADOR</th>
+                <th style="padding: 8px; border: 1px solid #1D2774;">CORREO</th>
+                <th style="padding: 8px; border: 1px solid #1D2774;">FACULTAD</th>
+                <th style="text-align: center; padding: 8px; border: 1px solid #1D2774;">NIVEL</th>
+                <th style="text-align: center; padding: 8px; border: 1px solid #1D2774;">ESTADO</th>
               </tr>
             </thead>
             <tbody>
@@ -2772,13 +2772,13 @@ if (document.readyState === 'loading') {
     if (!tableBody) return;
 
     const levelDetails = {
-      'A': { label: 'Nivel A', color: '#0f3073' },
+      'A': { label: 'Nivel A', color: '#1D2774' },
       'B': { label: 'Nivel B', color: '#caa47e' },
       'C': { label: 'Nivel C', color: '#7b2cbf' }
     };
 
     const deptColors = [
-      '#0f3073', '#caa47e', '#7b2cbf', '#2980b9', '#8d5b4c',
+      '#1D2774', '#caa47e', '#7b2cbf', '#a5545a', '#8d5b4c',
       '#9e7a56', '#2e2e2e', '#15803d', '#eab308', '#ec4899', '#f97316'
     ];
 
@@ -3236,7 +3236,7 @@ if (document.readyState === 'loading') {
           <![endif]-->
           <style>
             table { border-collapse: collapse; font-family: 'Segoe UI', Arial, sans-serif; font-size: 11pt; }
-            th { background-color: #0F3073; color: #ffffff; font-weight: bold; text-align: left; height: 35px; border: 1px solid #cbd5e1; }
+            th { background-color: #1D2774; color: #ffffff; font-weight: bold; text-align: left; height: 35px; border: 1px solid #cbd5e1; }
             td { vertical-align: middle; height: 28px; }
           </style>
           </head>
@@ -3254,14 +3254,14 @@ if (document.readyState === 'loading') {
             </colgroup>
             <thead>
               <tr>
-                <th style="text-align: center; padding: 8px; border: 1px solid #0f3073;">N°</th>
-                <th style="padding: 8px; border: 1px solid #0f3073;">INVESTIGADOR</th>
-                <th style="padding: 8px; border: 1px solid #0f3073;">CORREO</th>
-                <th style="padding: 8px; border: 1px solid #0f3073;">PROYECTO</th>
-                <th style="padding: 8px; border: 1px solid #0f3073;">DEPARTAMENTO ACADÉMICO</th>
-                <th style="text-align: center; padding: 8px; border: 1px solid #0f3073;">NIVEL</th>
-                <th style="text-align: center; padding: 8px; border: 1px solid #0f3073;">ESTADO</th>
-                <th style="padding: 8px; border: 1px solid #0f3073;">RESOLUCIÓN VRI</th>
+                <th style="text-align: center; padding: 8px; border: 1px solid #1D2774;">N°</th>
+                <th style="padding: 8px; border: 1px solid #1D2774;">INVESTIGADOR</th>
+                <th style="padding: 8px; border: 1px solid #1D2774;">CORREO</th>
+                <th style="padding: 8px; border: 1px solid #1D2774;">PROYECTO</th>
+                <th style="padding: 8px; border: 1px solid #1D2774;">DEPARTAMENTO ACADÉMICO</th>
+                <th style="text-align: center; padding: 8px; border: 1px solid #1D2774;">NIVEL</th>
+                <th style="text-align: center; padding: 8px; border: 1px solid #1D2774;">ESTADO</th>
+                <th style="padding: 8px; border: 1px solid #1D2774;">RESOLUCIÓN VRI</th>
               </tr>
             </thead>
             <tbody>
@@ -3301,7 +3301,7 @@ if (document.readyState === 'loading') {
     const schoolColors = {
       'Ciencia Política y Gobernabilidad': '#7b2cbf',
       'Educación Inicial Intercultural Bilingüe': '#caa47e',
-      'Ingeniería Informática y Sistemas': '#0f3073',
+      'Ingeniería Informática y Sistemas': '#1D2774',
       'Medicina Veterinaria y Zootecnia': '#15803d',
       'Otros': '#64748b'
     };
@@ -3737,7 +3737,7 @@ if (document.readyState === 'loading') {
           <![endif]-->
           <style>
             table { border-collapse: collapse; font-family: 'Segoe UI', Arial, sans-serif; font-size: 11pt; }
-            th { background-color: #0F3073; color: #ffffff; font-weight: bold; text-align: left; height: 35px; border: 1px solid #cbd5e1; }
+            th { background-color: #1D2774; color: #ffffff; font-weight: bold; text-align: left; height: 35px; border: 1px solid #cbd5e1; }
             td { vertical-align: middle; height: 28px; }
           </style>
           </head>
@@ -3754,13 +3754,13 @@ if (document.readyState === 'loading') {
             </colgroup>
             <thead>
               <tr>
-                <th style="text-align: center; padding: 8px; border: 1px solid #0f3073;">N°</th>
-                <th style="padding: 8px; border: 1px solid #0f3073;">ASESOR</th>
-                <th style="padding: 8px; border: 1px solid #0f3073;">RESPONSABLE (ALUMNO)</th>
-                <th style="padding: 8px; border: 1px solid #0f3073;">PROYECTO DE INVESTIGACIÓN</th>
-                <th style="padding: 8px; border: 1px solid #0f3073;">ESCUELA PROFESIONAL</th>
-                <th style="text-align: center; padding: 8px; border: 1px solid #0f3073;">MONTO (S/.)</th>
-                <th style="text-align: center; padding: 8px; border: 1px solid #0f3073;">CONCURSO</th>
+                <th style="text-align: center; padding: 8px; border: 1px solid #1D2774;">N°</th>
+                <th style="padding: 8px; border: 1px solid #1D2774;">ASESOR</th>
+                <th style="padding: 8px; border: 1px solid #1D2774;">RESPONSABLE (ALUMNO)</th>
+                <th style="padding: 8px; border: 1px solid #1D2774;">PROYECTO DE INVESTIGACIÓN</th>
+                <th style="padding: 8px; border: 1px solid #1D2774;">ESCUELA PROFESIONAL</th>
+                <th style="text-align: center; padding: 8px; border: 1px solid #1D2774;">MONTO (S/.)</th>
+                <th style="text-align: center; padding: 8px; border: 1px solid #1D2774;">CONCURSO</th>
               </tr>
             </thead>
             <tbody>

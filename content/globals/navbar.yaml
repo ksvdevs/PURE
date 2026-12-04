@@ -1,6 +1,7 @@
 title: Navbar
 data:
   template_navbar: |-
+    <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
     <div class="top-bar">
         <div class="top-bar-inner">
           <a href="mailto:vrin@unamba.edu.pe" class="top-bar-email">

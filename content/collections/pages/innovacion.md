@@ -13,7 +13,7 @@ block_types:
     id: lkc5xwy6
     nombre_completo: 'Ing. Ebert Gomez Aiquipa'
     cargo_direccion: 'Director de Innovación y Transferencia Tecnológica'
-    correo: TRANSFERENCIATECNOLOGICA@UNAMBA.EDU.PE
+    correo: transferenciatecnologica@unamba.edu.pe
     direccion_oficina: '2° PISO DE LA BIBLIOTECA GENERAL.'
     horario: '8:00 A.M. – 1:00 PM. Y 2:00 PM. – 3:30 PM.'
     imagen: fotos_vrin_redimensionado/mir_2079.jpg
@@ -91,9 +91,6 @@ block_types:
                 </div>
                 {{ /if }}
               </div>
-              {{ if correo }}
-              <a class="dir-btn-contacto" href="mailto:{{ correo }}">Contactar Dirección <i class="fa fa-chevron-right" aria-hidden="true"></i></a>
-              {{ /if }}
             </article>
 
             <article class="dir-card reveal" aria-label="Horario de atención">

@@ -150,12 +150,9 @@ block_types:
                     <h5 class="listado-title">
                         <i class="fa fa-file-text" aria-hidden="true"></i> Listado Oficial
                     </h5>
-                    <a href="/assets/vrin/documentos/catalogo_lineas_vigentes.pdf" class="btn-download-pdf" target="_blank" rel="noopener noreferrer">
-                        <i class="fa fa-download" aria-hidden="true"></i> Descargar PDF
-                    </a>
                 </div>
 
-                <!-- Acordeón de Líneas Vigentes -->
+                <!-- Listado de Líneas Vigentes -->
                 <div class="lineas-accordion">
                     <div class="accordion-thead" aria-hidden="true">
                         <div class="th-codigo">CÓDIGO</div>
@@ -164,128 +161,57 @@ block_types:
 
                     <!-- LI 1 -->
                     <div class="accordion-row">
-                        <button type="button" class="accordion-header" style="border: 0;" onclick="toggleAccordion(this)" aria-expanded="false">
+                        <div class="accordion-header">
                             <span class="td-codigo">LI 1</span>
                             <span class="td-nombre">Tecnologías Habilitadoras y Sistemas Digitales para la Productividad</span>
-                            <span class="td-icon"><i class="fa fa-chevron-down" aria-hidden="true"></i></span>
-                        </button>
-                        <div class="accordion-body">
-                            <div class="accordion-body-inner">
-                                <ul>
-                                    <li>Inteligencia Artificial y Aprendizaje Automático aplicado a procesos productivos.</li>
-                                    <li>Internet de las Cosas (IoT) y Sensores inteligentes en la industria.</li>
-                                    <li>Sistemas de información y transformación digital de organizaciones.</li>
-                                    <li>Ciberseguridad y protección de datos.</li>
-                                </ul>
-                            </div>
                         </div>
                     </div>
 
                     <!-- LI 2 -->
                     <div class="accordion-row">
-                        <button type="button" class="accordion-header" style="border: 0;" onclick="toggleAccordion(this)" aria-expanded="false">
+                        <div class="accordion-header">
                             <span class="td-codigo">LI 2</span>
                             <span class="td-nombre">Gestión de la Inocuidad alimentaria y Bioprocesos para el Desarrollo de la Cadena Agroindustrial</span>
-                            <span class="td-icon"><i class="fa fa-chevron-down" aria-hidden="true"></i></span>
-                        </button>
-                        <div class="accordion-body">
-                            <div class="accordion-body-inner">
-                                <ul>
-                                    <li>Control de calidad microbiológica y fisicoquímica de alimentos.</li>
-                                    <li>Desarrollo de nuevos productos agroindustriales y envases activos.</li>
-                                    <li>Bioprocesos industriales y valorización de subproductos agropecuarios.</li>
-                                </ul>
-                            </div>
                         </div>
                     </div>
 
                     <!-- LI 3 -->
                     <div class="accordion-row">
-                        <button type="button" class="accordion-header" style="border: 0;" onclick="toggleAccordion(this)" aria-expanded="false">
+                        <div class="accordion-header">
                             <span class="td-codigo">LI 3</span>
                             <span class="td-nombre">Desarrollo de Modelos y Sostenibilidad de Sistemas Agropecuarios</span>
-                            <span class="td-icon"><i class="fa fa-chevron-down" aria-hidden="true"></i></span>
-                        </button>
-                        <div class="accordion-body">
-                            <div class="accordion-body-inner">
-                                <ul>
-                                    <li>Producción agrícola sostenible y agroecología.</li>
-                                    <li>Sanidad animal y mejoramiento genético en ganadería.</li>
-                                    <li>Conservación de suelos, pastos naturales y biodiversidad andina.</li>
-                                </ul>
-                            </div>
                         </div>
                     </div>
 
                     <!-- LI 4 -->
                     <div class="accordion-row">
-                        <button type="button" class="accordion-header" style="border: 0;" onclick="toggleAccordion(this)" aria-expanded="false">
+                        <div class="accordion-header">
                             <span class="td-codigo">LI 4</span>
                             <span class="td-nombre">Gestión Integrada y Sostenible de Recursos Hídricos y Riesgos Geológicos para la Planificación Territorial</span>
-                            <span class="td-icon"><i class="fa fa-chevron-down" aria-hidden="true"></i></span>
-                        </button>
-                        <div class="accordion-body">
-                            <div class="accordion-body-inner">
-                                <ul>
-                                    <li>Monitoreo, calidad y conservación de cuencas hidrográficas.</li>
-                                    <li>Estudio de riesgos de desastres geológicos e hidrológicos.</li>
-                                    <li>Planificación territorial y adaptación al cambio climático.</li>
-                                </ul>
-                            </div>
                         </div>
                     </div>
 
                     <!-- LI 5 -->
                     <div class="accordion-row">
-                        <button type="button" class="accordion-header" style="border: 0;" onclick="toggleAccordion(this)" aria-expanded="false">
+                        <div class="accordion-header">
                             <span class="td-codigo">LI 5</span>
                             <span class="td-nombre">Gestión y desarrollo de modelos de gobernanza pública y privada para el fortalecimiento organizacional y de la Competitividad</span>
-                            <span class="td-icon"><i class="fa fa-chevron-down" aria-hidden="true"></i></span>
-                        </button>
-                        <div class="accordion-body">
-                            <div class="accordion-body-inner">
-                                <ul>
-                                    <li>Políticas públicas, gestión institucional y descentralización.</li>
-                                    <li>Competitividad empresarial, emprendimiento e innovación.</li>
-                                    <li>Finanzas corporativas y responsabilidad social empresarial.</li>
-                                </ul>
-                            </div>
                         </div>
                     </div>
 
                     <!-- LI 6 -->
                     <div class="accordion-row">
-                        <button type="button" class="accordion-header" style="border: 0;" onclick="toggleAccordion(this)" aria-expanded="false">
+                        <div class="accordion-header">
                             <span class="td-codigo">LI 6</span>
                             <span class="td-nombre">Desarrollo de Modelos de Pedagogía Intercultural y Gestión de la Calidad Educativa para el Desarrollo Humano</span>
-                            <span class="td-icon"><i class="fa fa-chevron-down" aria-hidden="true"></i></span>
-                        </button>
-                        <div class="accordion-body">
-                            <div class="accordion-body-inner">
-                                <ul>
-                                    <li>Didáctica de la educación intercultural bilingüe (EIB).</li>
-                                    <li>Gestión de la calidad educativa y acreditación institucional.</li>
-                                    <li>Psicología educativa y desarrollo infantil.</li>
-                                </ul>
-                            </div>
                         </div>
                     </div>
 
                     <!-- LI 7 -->
                     <div class="accordion-row">
-                        <button type="button" class="accordion-header" style="border: 0;" onclick="toggleAccordion(this)" aria-expanded="false">
+                        <div class="accordion-header">
                             <span class="td-codigo">LI 7</span>
                             <span class="td-nombre">Enfoques Democráticos, Interculturalidad, Género y Desarrollo Sostenible</span>
-                            <span class="td-icon"><i class="fa fa-chevron-down" aria-hidden="true"></i></span>
-                        </button>
-                        <div class="accordion-body">
-                            <div class="accordion-body-inner">
-                                <ul>
-                                    <li>Ciudadanía, derechos humanos y resolución de conflictos sociales.</li>
-                                    <li>Estudios de género y políticas de inclusión social.</li>
-                                    <li>Desarrollo sostenible y cosmovisión andina.</li>
-                                </ul>
-                            </div>
                         </div>
                     </div>
                 </div>
@@ -306,9 +232,6 @@ block_types:
                     <h5 class="listado-title font-red">
                         <i class="fa fa-history" aria-hidden="true"></i> Archivo de Líneas Anteriores
                     </h5>
-                    <a href="/assets/vrin/documentos/catalogo_lineas_historico.pdf" class="btn-download-historico" target="_blank" rel="noopener noreferrer">
-                        <i class="fa fa-download" aria-hidden="true"></i> Descargar Histórico
-                    </a>
                 </div>
 
                 <!-- Tabla del Histórico -->

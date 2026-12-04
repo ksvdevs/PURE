@@ -17,7 +17,13 @@ block_types:
       - a_home_otros/alumnosi.png
     template:
       code: |-
-        <div class="renacyt-header text-center">
+        <nav class="grupos-breadcrumb" aria-label="Migas de pan">
+            <ol class="grupos-breadcrumb__list">
+                <li class="grupos-breadcrumb__item"><a href="/">Inicio</a></li>
+                <li class="grupos-breadcrumb__item" aria-current="page">Alumnos Investigadores</li>
+            </ol>
+        </nav>
+        <div class="renacyt-header vrin-container">
             <h1 class="renacyt-main-title">Alumnos Investigadores</h1>
             <p class="renacyt-subtitle">
                 Conoce a nuestros alumnos investigadores financiados a través del Concurso de Subvención de Tesis promovido por el Vicerrectorado de Investigación de la UNAMBA.

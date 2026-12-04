@@ -12,16 +12,21 @@ block_types:
     id: lkdih7d4
     template:
       code: |-
-        <div class="container">
-                    <div class="row">
-                        <div class="col-md-12">
-                            <div class="reglamentos-header-banner">
-                                <h1>REGLAMENTOS Y BASES INSTITUCIONALES</h1>
-                                <p>Documentación oficial y normativa vigente para el desarrollo de actividades de investigación.</p>
-                            </div>
-                        </div>
-                    </div>
-                    
+        <nav class="grupos-breadcrumb" aria-label="Migas de pan">
+            <ol class="grupos-breadcrumb__list">
+                <li class="grupos-breadcrumb__item"><a href="/">Inicio</a></li>
+                <li class="grupos-breadcrumb__item" aria-current="page">Reglamentos</li>
+            </ol>
+        </nav>
+
+        <div class="vrin-container reglamentos-heading-shell">
+            <header class="vrin-page-head">
+                <h1 class="vrin-page-title">Reglamentos y Bases Institucionales</h1>
+                <p class="vrin-page-subtitle">Documentación oficial y normativa vigente para el desarrollo de actividades de investigación.</p>
+            </header>
+        </div>
+
+        <div class="container reglamentos-page">
                     <div class="row justify-content-center">
                         <div class="col-md-12">
                             <div class="reglamentos-tabs">
@@ -54,7 +59,7 @@ block_types:
                                         <circle cx="11" cy="11" r="8"></circle>
                                         <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                                     </svg>
-                                    <input type="text" id="reglamentos-search-input" placeholder="Buscar reglamento, directiva o documento">
+                                    <input type="search" id="reglamentos-search-input" aria-label="Buscar reglamento, directiva o documento" placeholder="Buscar reglamento, directiva o documento">
                                 </div>
                                 <div class="reglamentos-year-select-wrapper">
                                     <div class="reglamentos-custom-select-wrapper">
@@ -89,7 +94,7 @@ block_types:
                                                     <span class="reglamentos-doc-title">{{ title }}</span>
                                                     <div class="reglamentos-doc-meta-row">
                                                         <span class="reglamentos-year-badge">{{ fecha_de_aprobacion format="Y" }}</span>
-                                                        <span class="reglamentos-doc-meta" data-date="{{ fecha_de_aprobacion }}">
+                                                        <span class="reglamentos-doc-meta" data-date="{{ fecha_de_aprobacion format='Y-m-d' }}">
                                                             Aprobado: {{ fecha_de_aprobacion }}
                                                         </span>
                                                     </div>
@@ -97,21 +102,49 @@ block_types:
                                             </td>
                                             <td class="reglamentos-cell-action">
                                                 <div class="reglamentos-buttons-group">
-                                                    <a href="{{ link_documento }}" target="_blank" class="reglamentos-btn-ver" title="Ver Documento">
+                                                    <a href="{{ link_documento }}" target="_blank" rel="noopener noreferrer" class="reglamentos-btn-ver" title="Ver documento">
                                                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                                             <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
                                                             <circle cx="12" cy="12" r="3"></circle>
                                                         </svg>
                                                         Ver
                                                     </a>
-                                                    <a href="{{ link_documento }}" target="_blank" class="reglamentos-btn-descargar" download title="Descargar PDF">
+                                                    <a href="{{ link_documento }}" target="_blank" rel="noopener noreferrer" class="reglamentos-btn-descargar" download title="Descargar PDF" aria-label="Descargar PDF">
                                                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                                             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                                                             <polyline points="7 10 12 15 17 10"></polyline>
                                                             <line x1="12" y1="15" x2="12" y2="3"></line>
                                                         </svg>
-                                                        Descargar PDF
                                                     </a>
+                                                    {{ if link_anexo_1 }}
+                                                    <a href="{{ link_anexo_1 }}" class="reglamentos-btn-anexo" aria-label="Abrir Anexo 1 de {{ title }}">
+                                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                                            <polyline points="14 2 14 8 20 8"></polyline>
+                                                            <line x1="8" y1="13" x2="16" y2="13"></line>
+                                                        </svg>
+                                                        Anexo 1
+                                                    </a>
+                                                    {{ /if }}
+                                                    {{ if docente_investigador_anexo_1 }}
+                                                    <a href="{{ docente_investigador_anexo_1 }}" class="reglamentos-btn-anexo" aria-label="Abrir Anexo 1 de {{ title }}">
+                                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                                            <polyline points="14 2 14 8 20 8"></polyline>
+                                                            <line x1="8" y1="13" x2="16" y2="13"></line>
+                                                        </svg>
+                                                        Anexo 1
+                                                    </a>
+                                                    {{ /if }}
+                                                    {{ if docente_investigador_anexo_2 }}
+                                                    <a href="{{ docente_investigador_anexo_2 }}" class="reglamentos-btn-anexo" aria-label="Abrir Anexo 2 de {{ title }}">
+                                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                                            <polyline points="14 2 14 8 20 8"></polyline>
+                                                        </svg>
+                                                        Anexo 2
+                                                    </a>
+                                                    {{ /if }}
                                                 </div>
                                             </td>
                                         </tr>

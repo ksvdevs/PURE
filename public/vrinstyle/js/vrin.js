@@ -8,7 +8,7 @@
 (function VRINNavbar() {
   'use strict';
 
-  var NAV_BREAKPOINT = 992;
+  var NAV_BREAKPOINT = 1200;
 
   /* Utilidad: cerrar todos los dropdowns desktop excepto uno */
   function closeAllDropdowns(except) {
@@ -1085,22 +1085,15 @@ if (document.readyState === 'loading') {
         }
       }
 
+      const year = (row.getAttribute('data-year') || '').trim();
+      if (/^\d{4}$/.test(year)) years.add(year);
+
       const metaEl = row.querySelector('.reglamentos-doc-meta');
       if (metaEl) {
         const rawDate = metaEl.getAttribute('data-date');
         if (rawDate) {
           // Format date
           metaEl.textContent = 'Aprobado: ' + formatDate(rawDate);
-          
-          // Extract year from the approval date
-          const parts = rawDate.trim().split('-');
-          if (parts.length === 3) {
-            const year = parts[0];
-            if (year && year.length === 4 && !isNaN(year)) {
-              row.setAttribute('data-year', year);
-              years.add(year);
-            }
-          }
         }
       }
     });
@@ -1208,10 +1201,10 @@ if (document.readyState === 'loading') {
 
       // Update text
       if (totalItems > 0) {
-        infoBar.textContent = `MOSTRANDO REGISTROS DEL ${startIndex + 1} AL ${endIndex} DE UN TOTAL DE ${totalItems} REGISTRO(S)`;
+        infoBar.textContent = `Página ${currentPage} de ${totalPages}`;
         infoBar.style.display = '';
       } else {
-        infoBar.textContent = 'NO SE ENCONTRARON REGISTROS';
+        infoBar.textContent = 'No se encontraron documentos';
       }
 
       // Update pagination buttons
@@ -1220,7 +1213,9 @@ if (document.readyState === 'loading') {
         // Prev button
         const prevBtn = document.createElement('button');
         prevBtn.className = 'reglamentos-page-btn' + (currentPage === 1 ? ' disabled' : '');
-        prevBtn.innerHTML = '&laquo;';
+        prevBtn.innerHTML = '&lsaquo;';
+        prevBtn.setAttribute('aria-label', 'Página anterior');
+        prevBtn.disabled = currentPage === 1;
         prevBtn.addEventListener('click', () => {
           if (currentPage > 1) {
             currentPage--;
@@ -1235,6 +1230,8 @@ if (document.readyState === 'loading') {
           const pageBtn = document.createElement('button');
           pageBtn.className = 'reglamentos-page-btn' + (pageNumber === currentPage ? ' active' : '');
           pageBtn.textContent = pageNumber;
+          pageBtn.setAttribute('aria-label', `Página ${pageNumber}`);
+          if (pageNumber === currentPage) pageBtn.setAttribute('aria-current', 'page');
           pageBtn.addEventListener('click', () => {
             currentPage = pageNumber;
             updateList();
@@ -1271,7 +1268,9 @@ if (document.readyState === 'loading') {
         // Next button
         const nextBtn = document.createElement('button');
         nextBtn.className = 'reglamentos-page-btn' + (currentPage === totalPages ? ' disabled' : '');
-        nextBtn.innerHTML = '&raquo;';
+        nextBtn.innerHTML = '&rsaquo;';
+        nextBtn.setAttribute('aria-label', 'Página siguiente');
+        nextBtn.disabled = currentPage === totalPages;
         nextBtn.addEventListener('click', () => {
           if (currentPage < totalPages) {
             currentPage++;
@@ -2248,7 +2247,7 @@ if (document.readyState === 'loading') {
       'IV': { label: 'Nivel IV', color: '#c8b088' },
       'V': { label: 'Nivel V', color: '#a67c52' },
       'VI': { label: 'Nivel VI', color: '#2c2c2c' },
-      'VII': { label: 'Nivel VII', color: '#1e7a9e' },
+      'VII': { label: 'Nivel VII', color: '#1D2774' },
       'ID': { label: 'Investigador Distinguido', color: '#8a93a3' }
     };
 
@@ -2260,7 +2259,7 @@ if (document.readyState === 'loading') {
       'IV':  { text: '#a67c52', bg: '#f9efe4' },
       'V':   { text: '#1a7a4a', bg: '#e8f5ee' },
       'VI':  { text: '#3a3a3a', bg: '#ececec' },
-      'VII': { text: '#1e7a9e', bg: '#e6f2f7' },
+      'VII': { text: '#1D2774', bg: '#eef0f8' },
       'ID':  { text: '#6b7280', bg: '#f1f2f4' }
     };
 
@@ -2610,7 +2609,7 @@ if (document.readyState === 'loading') {
           // La etiqueta hereda el color de su sector (como en el diseño de referencia)
           text.setAttribute('fill', color);
           text.setAttribute('font-size', '5.5');
-          text.setAttribute('font-family', "'IBM Plex Sans', sans-serif");
+          text.setAttribute('font-family', "'Inter', sans-serif");
           text.setAttribute('font-weight', '600');
           text.textContent = `${percentage}%`;
           segmentGroup.appendChild(text);
@@ -2697,7 +2696,7 @@ if (document.readyState === 'loading') {
           <![endif]-->
           <style>
             table { border-collapse: collapse; font-family: 'Segoe UI', Arial, sans-serif; font-size: 11pt; }
-            th { background-color: #0F3073; color: #ffffff; font-weight: bold; text-align: left; height: 35px; border: 1px solid #cbd5e1; }
+            th { background-color: #1D2774; color: #ffffff; font-weight: bold; text-align: left; height: 35px; border: 1px solid #cbd5e1; }
             td { vertical-align: middle; height: 28px; }
           </style>
           </head>
@@ -2713,12 +2712,12 @@ if (document.readyState === 'loading') {
             </colgroup>
             <thead>
               <tr>
-                <th style="text-align: center; padding: 8px; border: 1px solid #0f3073;">CÓDIGO RENACYT</th>
-                <th style="padding: 8px; border: 1px solid #0f3073;">INVESTIGADOR</th>
-                <th style="padding: 8px; border: 1px solid #0f3073;">CORREO</th>
-                <th style="padding: 8px; border: 1px solid #0f3073;">FACULTAD</th>
-                <th style="text-align: center; padding: 8px; border: 1px solid #0f3073;">NIVEL</th>
-                <th style="text-align: center; padding: 8px; border: 1px solid #0f3073;">ESTADO</th>
+                <th style="text-align: center; padding: 8px; border: 1px solid #1D2774;">CÓDIGO RENACYT</th>
+                <th style="padding: 8px; border: 1px solid #1D2774;">INVESTIGADOR</th>
+                <th style="padding: 8px; border: 1px solid #1D2774;">CORREO</th>
+                <th style="padding: 8px; border: 1px solid #1D2774;">FACULTAD</th>
+                <th style="text-align: center; padding: 8px; border: 1px solid #1D2774;">NIVEL</th>
+                <th style="text-align: center; padding: 8px; border: 1px solid #1D2774;">ESTADO</th>
               </tr>
             </thead>
             <tbody>
@@ -2770,13 +2769,13 @@ if (document.readyState === 'loading') {
     if (!tableBody) return;
 
     const levelDetails = {
-      'A': { label: 'Nivel A', color: '#0f3073' },
+      'A': { label: 'Nivel A', color: '#1D2774' },
       'B': { label: 'Nivel B', color: '#caa47e' },
       'C': { label: 'Nivel C', color: '#7b2cbf' }
     };
 
     const deptColors = [
-      '#0f3073', '#caa47e', '#7b2cbf', '#2980b9', '#8d5b4c',
+      '#1D2774', '#caa47e', '#7b2cbf', '#a5545a', '#8d5b4c',
       '#9e7a56', '#2e2e2e', '#15803d', '#eab308', '#ec4899', '#f97316'
     ];
 
@@ -3146,7 +3145,7 @@ if (document.readyState === 'loading') {
 
           text.setAttribute('fill', '#4b5563');
           text.setAttribute('font-size', '5.5');
-          text.setAttribute('font-family', "'IBM Plex Sans', sans-serif");
+          text.setAttribute('font-family', "'Inter', sans-serif");
           text.setAttribute('font-weight', '600');
           text.textContent = `${percentage}%`;
           segmentGroup.appendChild(text);
@@ -3234,7 +3233,7 @@ if (document.readyState === 'loading') {
           <![endif]-->
           <style>
             table { border-collapse: collapse; font-family: 'Segoe UI', Arial, sans-serif; font-size: 11pt; }
-            th { background-color: #0F3073; color: #ffffff; font-weight: bold; text-align: left; height: 35px; border: 1px solid #cbd5e1; }
+            th { background-color: #1D2774; color: #ffffff; font-weight: bold; text-align: left; height: 35px; border: 1px solid #cbd5e1; }
             td { vertical-align: middle; height: 28px; }
           </style>
           </head>
@@ -3252,14 +3251,14 @@ if (document.readyState === 'loading') {
             </colgroup>
             <thead>
               <tr>
-                <th style="text-align: center; padding: 8px; border: 1px solid #0f3073;">N°</th>
-                <th style="padding: 8px; border: 1px solid #0f3073;">INVESTIGADOR</th>
-                <th style="padding: 8px; border: 1px solid #0f3073;">CORREO</th>
-                <th style="padding: 8px; border: 1px solid #0f3073;">PROYECTO</th>
-                <th style="padding: 8px; border: 1px solid #0f3073;">DEPARTAMENTO ACADÉMICO</th>
-                <th style="text-align: center; padding: 8px; border: 1px solid #0f3073;">NIVEL</th>
-                <th style="text-align: center; padding: 8px; border: 1px solid #0f3073;">ESTADO</th>
-                <th style="padding: 8px; border: 1px solid #0f3073;">RESOLUCIÓN VRI</th>
+                <th style="text-align: center; padding: 8px; border: 1px solid #1D2774;">N°</th>
+                <th style="padding: 8px; border: 1px solid #1D2774;">INVESTIGADOR</th>
+                <th style="padding: 8px; border: 1px solid #1D2774;">CORREO</th>
+                <th style="padding: 8px; border: 1px solid #1D2774;">PROYECTO</th>
+                <th style="padding: 8px; border: 1px solid #1D2774;">DEPARTAMENTO ACADÉMICO</th>
+                <th style="text-align: center; padding: 8px; border: 1px solid #1D2774;">NIVEL</th>
+                <th style="text-align: center; padding: 8px; border: 1px solid #1D2774;">ESTADO</th>
+                <th style="padding: 8px; border: 1px solid #1D2774;">RESOLUCIÓN VRI</th>
               </tr>
             </thead>
             <tbody>
@@ -3299,7 +3298,7 @@ if (document.readyState === 'loading') {
     const schoolColors = {
       'Ciencia Política y Gobernabilidad': '#7b2cbf',
       'Educación Inicial Intercultural Bilingüe': '#caa47e',
-      'Ingeniería Informática y Sistemas': '#0f3073',
+      'Ingeniería Informática y Sistemas': '#1D2774',
       'Medicina Veterinaria y Zootecnia': '#15803d',
       'Otros': '#64748b'
     };
@@ -3649,7 +3648,7 @@ if (document.readyState === 'loading') {
 
           text.setAttribute('fill', '#4b5563');
           text.setAttribute('font-size', '5.5');
-          text.setAttribute('font-family', "'IBM Plex Sans', sans-serif");
+          text.setAttribute('font-family', "'Inter', sans-serif");
           text.setAttribute('font-weight', '600');
           text.textContent = `${percentage}%`;
           segmentGroup.appendChild(text);
@@ -3735,7 +3734,7 @@ if (document.readyState === 'loading') {
           <![endif]-->
           <style>
             table { border-collapse: collapse; font-family: 'Segoe UI', Arial, sans-serif; font-size: 11pt; }
-            th { background-color: #0F3073; color: #ffffff; font-weight: bold; text-align: left; height: 35px; border: 1px solid #cbd5e1; }
+            th { background-color: #1D2774; color: #ffffff; font-weight: bold; text-align: left; height: 35px; border: 1px solid #cbd5e1; }
             td { vertical-align: middle; height: 28px; }
           </style>
           </head>
@@ -3752,13 +3751,13 @@ if (document.readyState === 'loading') {
             </colgroup>
             <thead>
               <tr>
-                <th style="text-align: center; padding: 8px; border: 1px solid #0f3073;">N°</th>
-                <th style="padding: 8px; border: 1px solid #0f3073;">ASESOR</th>
-                <th style="padding: 8px; border: 1px solid #0f3073;">RESPONSABLE (ALUMNO)</th>
-                <th style="padding: 8px; border: 1px solid #0f3073;">PROYECTO DE INVESTIGACIÓN</th>
-                <th style="padding: 8px; border: 1px solid #0f3073;">ESCUELA PROFESIONAL</th>
-                <th style="text-align: center; padding: 8px; border: 1px solid #0f3073;">MONTO (S/.)</th>
-                <th style="text-align: center; padding: 8px; border: 1px solid #0f3073;">CONCURSO</th>
+                <th style="text-align: center; padding: 8px; border: 1px solid #1D2774;">N°</th>
+                <th style="padding: 8px; border: 1px solid #1D2774;">ASESOR</th>
+                <th style="padding: 8px; border: 1px solid #1D2774;">RESPONSABLE (ALUMNO)</th>
+                <th style="padding: 8px; border: 1px solid #1D2774;">PROYECTO DE INVESTIGACIÓN</th>
+                <th style="padding: 8px; border: 1px solid #1D2774;">ESCUELA PROFESIONAL</th>
+                <th style="text-align: center; padding: 8px; border: 1px solid #1D2774;">MONTO (S/.)</th>
+                <th style="text-align: center; padding: 8px; border: 1px solid #1D2774;">CONCURSO</th>
               </tr>
             </thead>
             <tbody>
@@ -3945,4 +3944,148 @@ if (document.readyState === 'loading') {
       fallback();
     }
   });
+})();
+
+/* ---------- 12. Repositorio Institucional: tabs de formatos + slider de pasos ---------- */
+(function () {
+  'use strict';
+
+  if (!document.querySelector('.repo-page')) return;
+
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* --- (a) Tabs de formatos: roles tablist/tab/tabpanel, roving tabindex,
+     navegación con flechas ← → (más Inicio/Fin) --- */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.repo-tab'));
+  if (tabs.length) {
+    var activateTab = function (tab) {
+      tabs.forEach(function (t) {
+        var isActive = t === tab;
+        t.classList.toggle('is-active', isActive);
+        t.setAttribute('aria-selected', String(isActive));
+        t.setAttribute('tabindex', isActive ? '0' : '-1');
+        var panel = document.getElementById(t.getAttribute('aria-controls'));
+        if (panel) panel.hidden = !isActive;
+      });
+    };
+
+    tabs.forEach(function (tab, idx) {
+      tab.setAttribute('tabindex', tab.classList.contains('is-active') ? '0' : '-1');
+
+      tab.addEventListener('click', function () {
+        activateTab(tab);
+      });
+
+      tab.addEventListener('keydown', function (e) {
+        var nextIdx = null;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+          nextIdx = (idx + 1) % tabs.length;
+        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+          nextIdx = (idx - 1 + tabs.length) % tabs.length;
+        } else if (e.key === 'Home') {
+          nextIdx = 0;
+        } else if (e.key === 'End') {
+          nextIdx = tabs.length - 1;
+        }
+        if (nextIdx !== null) {
+          e.preventDefault();
+          tabs[nextIdx].focus();
+          activateTab(tabs[nextIdx]);
+        }
+      });
+    });
+  }
+
+  /* --- (b) Slider de pasos: flechas, puntos numerados 0-4, teclado y aria-live --- */
+  var stepper = document.querySelector('.repo-stepper');
+  if (!stepper) return;
+
+  var track = stepper.querySelector('.repo-stepper__track');
+  var cards = track ? track.children : [];
+  var dots = Array.prototype.slice.call(stepper.querySelectorAll('.repo-stepper__dot'));
+  var arrows = Array.prototype.slice.call(stepper.querySelectorAll('.repo-stepper__arrow'));
+  var status = stepper.querySelector('.repo-stepper__status');
+
+  if (!track || !cards.length || !dots.length) return;
+
+  var scrollBehavior = function () {
+    return reduceMotion ? 'auto' : 'smooth';
+  };
+
+  // Ancho de un paso completo: tarjeta + separación entre tarjetas
+  var stepSize = function () {
+    var gap = parseFloat(window.getComputedStyle(track).columnGap || window.getComputedStyle(track).gap) || 0;
+    return cards[0].getBoundingClientRect().width + gap;
+  };
+
+  var currentIndex = function () {
+    var size = stepSize();
+    if (!size) return 0;
+    return Math.max(0, Math.min(cards.length - 1, Math.round(track.scrollLeft / size)));
+  };
+
+  var updateDots = function () {
+    var idx = currentIndex();
+    dots.forEach(function (dot, i) {
+      var active = i === idx;
+      dot.classList.toggle('is-active', active);
+      if (active) {
+        dot.setAttribute('aria-current', 'step');
+      } else {
+        dot.removeAttribute('aria-current');
+      }
+    });
+    if (status) {
+      var title = cards[idx] ? cards[idx].querySelector('.repo-step-card__title') : null;
+      status.textContent = 'Paso ' + idx + ' de ' + cards.length + ': ' + (title ? title.textContent : '');
+    }
+  };
+
+  var goTo = function (idx) {
+    var target = Math.max(0, Math.min(cards.length - 1, idx));
+    track.scrollTo({ left: target * stepSize(), behavior: scrollBehavior() });
+  };
+
+  arrows.forEach(function (arrow) {
+    arrow.addEventListener('click', function () {
+      var dir = parseInt(arrow.getAttribute('data-dir'), 10) || 0;
+      goTo(currentIndex() + dir);
+    });
+  });
+
+  dots.forEach(function (dot) {
+    dot.addEventListener('click', function () {
+      goTo(parseInt(dot.getAttribute('data-step'), 10) || 0);
+    });
+  });
+
+  // Flechas de teclado sobre el widget completo (los puntos y flechas son
+  // <button>, así que Enter/Espacio ya funcionan de forma nativa)
+  stepper.setAttribute('tabindex', '0');
+  stepper.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      goTo(currentIndex() + 1);
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      goTo(currentIndex() - 1);
+    }
+  });
+
+  // Sincronizar puntos con el desplazamiento (scroll manual, swipe o resize)
+  var ticking = false;
+  track.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function () {
+      updateDots();
+      ticking = false;
+    });
+  }, { passive: true });
+
+  window.addEventListener('resize', function () {
+    updateDots();
+  });
+
+  updateDots();
 })();

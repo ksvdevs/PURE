@@ -5,7 +5,7 @@ title: Home
 template: home
 author: 06ac68ab-d29f-41e9-9b9a-dd4da3996484
 updated_by: 06ac68ab-d29f-41e9-9b9a-dd4da3996484
-updated_at: 1782310294
+updated_at: 1796222275
 block_types:
   -
     id: m7ap00pr
@@ -14,12 +14,13 @@ block_types:
         <!--======= SECCIÓN  CARRUSEL CONVOCATORIAS ============-->
         <section id="convocatorias-relevantes" class="convocatorias-section"
                  aria-roledescription="carrusel" aria-label="Convocatorias destacadas">
-
-          <!-- Botón flotante de Facebook -->
+            <!-- Botón flotante de Facebook -->
           <a href="https://www.facebook.com/unambaoficial" class="floating-social-facebook" target="_blank" aria-label="Síguenos en Facebook">
             <i class="fa fa-facebook"></i>
           </a>
-
+            <a href="https://app.myloft.xyz/user/login" class="floating-myloft" target="_blank" rel="noopener noreferrer" aria-label="Acceder a recursos científicos en MyLOFT">
+            <img src="https://vrin.unamba.edu.pe/assets/recursos.png" alt="" aria-hidden="true">
+          </a>
           <div class="carousel-inner" aria-live="polite">
             {{ collection:blog filter="convocatoria:si" sort="date:desc" limit="3" }}
             <article class="carousel-item-conv {{ if {count} == 1 }}active{{ /if }}"
@@ -33,32 +34,29 @@ block_types:
               <div class="convocatoria-content">
                 <span class="conv-label">
                   <span class="conv-label-bar"></span>
-                  {{ if (title | lower | contains('curso')) or (title | lower | contains('taller')) or (title | lower | contains('capacit')) or (title | lower | contains('conversatorio')) or (title | lower | contains('simposio')) or (title | lower | contains('evento')) }}Evento{{ else }}Convocatoria{{ /if }}
+                  {{ tipo:label }}
                 </span>
                 <h2>{{ title }}</h2>
                 <p>{{ descripcion }}</p>
                 <a href="/blog/{{ slug }}" class="btn">
-                  Saber más <i class="fa fa-long-arrow-right"></i>
+                  Ver más <i class="fa fa-long-arrow-right"></i>
                 </a>
               </div>
             </article>
             {{ /collection:blog }}
+            <button type="button" class="carousel-control carousel-control-prev" aria-label="Convocatoria anterior">
+              <svg width="20" height="20" viewBox="0 0 24 24">
+                <polyline points="15 18 9 12 15 6" stroke="currentColor"
+                          stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <button type="button" class="carousel-control carousel-control-next" aria-label="Siguiente convocatoria">
+              <svg width="20" height="20" viewBox="0 0 24 24">
+                <polyline points="9 6 15 12 9 18" stroke="currentColor"
+                          stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
           </div>
-
-          <!-- Flechas: hijas directas de la sección para anclarlas a los bordes del hero -->
-          <button type="button" class="carousel-control carousel-control-prev" aria-label="Convocatoria anterior">
-            <svg width="20" height="20" viewBox="0 0 24 24">
-              <polyline points="15 18 9 12 15 6" stroke="currentColor"
-                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </button>
-          <button type="button" class="carousel-control carousel-control-next" aria-label="Siguiente convocatoria">
-            <svg width="20" height="20" viewBox="0 0 24 24">
-              <polyline points="9 6 15 12 9 18" stroke="currentColor"
-                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </button>
-
           <div class="carousel-footer">
             <div class="carousel-dots" id="convocatoriasDots" role="tablist" aria-label="Paginación"></div>
             <div class="carousel-counter" aria-live="polite">
@@ -460,7 +458,7 @@ block_types:
       code: |-
         <style>
           .title {
-          	color: #003366;
+            color: var(--primary-blue);
             margin-bottom: 10px;
             border-bottom: 3px solid #b22222;
             padding-bottom: 10px;
@@ -524,7 +522,7 @@ block_types:
 
         .section-header h2 {
           font-size: 2.5rem;
-          color: #003366;
+          color: var(--primary-blue);
           margin-bottom: 10px;
         }
 
@@ -576,7 +574,7 @@ block_types:
 
         .journal-details h3 {
           font-size: 1.5rem;
-          color: #003366;
+          color: var(--primary-blue);
           margin-bottom: 10px;
         }
 
@@ -589,7 +587,7 @@ block_types:
         .btn-secondary {
           display: inline-block;
           padding: 8px 15px;
-          background-color: #003366;
+          background-color: var(--primary-blue);
           color: #fff;
           text-decoration: none;
           border-radius: 5px;
@@ -598,10 +596,10 @@ block_types:
         }
 
         .btn-secondary:hover {
-          background-color: #001f4d;
+          background-color: var(--primary-blue);
         }
         .section-header h2{
-          color: #003366;
+          color: var(--primary-blue);
           margin-bottom: 10px;
           border-bottom: 3px solid #b22222; 
           padding-bottom: 10px; 
@@ -670,7 +668,7 @@ block_types:
         <style>
         .title {
           font-size: 2.5rem;
-          color: #003366;
+          color: var(--primary-blue);
           margin-bottom: 30px;
           font-weight: bold;
         }
@@ -1096,7 +1094,7 @@ modal:
     .custom-modal-link {
       display: inline-block;
       padding: 10px 20px;
-      background-color: #007bff; /* Azul */
+      background-color: var(--primary-blue); /* Azul */
       color: white;
       text-decoration: none;
       border-radius: 5px;
@@ -1105,11 +1103,11 @@ modal:
       transition: background-color 0.3s ease;
     }
     .custom-modal-link:hover {
-      background-color: #0056b3; /* Azul más oscuro */
+      background-color: var(--primary-blue); /* Azul más oscuro */
       color: white;
     }
     .custom-modal-link:visited {
-      background-color: #007bff;
+      background-color: var(--primary-blue);
       color: white;
     }
     </style>
@@ -1149,5 +1147,6 @@ modal:
       };
     </script>
   mode: htmlmixed
+estado: false
 ---
 ## Bienvenido a la página web del VRIN!

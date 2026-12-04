@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AnexoFinanciamientoPdfController;
 
 /*
 |--------------------------------------------------------------------------
@@ -24,4 +25,8 @@ Route::get('/blog', function () {
 Route::get('/blog', function () {
            return view('blog.show');
 })->name('vista');
+
+Route::post('/formulario-financiamiento-de-articulos-cientificos/pdf', AnexoFinanciamientoPdfController::class)
+    ->middleware('throttle:5,1')
+    ->name('formulario-financiamiento.pdf');
 

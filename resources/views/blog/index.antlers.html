@@ -1,6 +1,13 @@
 
 <!-- component -->
 <div class="container">
+         <nav class="vrin-page-breadcrumb" aria-label="Migas de pan">
+             <a href="/">Inicio</a><span aria-hidden="true">/</span><span aria-current="page">Blog</span>
+         </nav>
+         <header class="vrin-page-head">
+             <h1 class="vrin-page-title">Blog</h1>
+             <p class="vrin-page-subtitle">Noticias, actividades y publicaciones del Vicerrectorado de Investigación.</p>
+         </header>
          <div class="section">
              {{ collection:blog paginate="3" as="blog"}}
              
@@ -14,7 +21,7 @@
                              </a>
                          </div>
                          <div class="card-body">
-                             <h6 class="card-category text-info">{{direccion_o_vrin}}</h6>
+                             <h6 class="card-category">{{direccion_o_vrin}}</h6>
                              <h4 class="card-title">
                                  <a href="{{url}}">{{title}}</a>
                              </h4>

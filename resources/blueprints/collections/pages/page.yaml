@@ -47,6 +47,13 @@ tabs:
             field:
               type: toggle
               display: estado
+          -
+            handle: anexo
+            field:
+              container: assets
+              type: assets
+              display: anexo
+              max_files: 1
   sidebar:
     display: Sidebar
     sections:

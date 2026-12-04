@@ -29,6 +29,7 @@ block_types:
     template:
       code: |-
         <!-- Breadcrumb -->
+
         <nav class="grupos-breadcrumb" aria-label="Migas de pan">
             <ol class="grupos-breadcrumb__list">
                 <li class="grupos-breadcrumb__item"><a href="/">Inicio</a></li>
@@ -36,30 +37,25 @@ block_types:
             </ol>
         </nav>
 
+        <div class="vrin-container grupos-header-shell">
+            <header class="vrin-page-head">
+                <h1 class="vrin-page-title">Grupos de Investigación</h1>
+                <p class="vrin-page-subtitle">
+                    En este espacio presentamos nuestros grupos de investigación, equipos multidisciplinarios que generan conocimiento científico y soluciones innovadoras para la sociedad.
+                </p>
+            </header>
+        </div>
+
         <div class="vrin-container grupos-page">
-            <!-- Header + Topbar en la misma fila -->
-            <div class="row align-items-end grupos-top-section">
-                <div class="col-lg-7 col-md-12 mb-3 mb-lg-0">
-                    <header class="vrin-page-head">
-                        <h1 class="vrin-page-title">Grupos de Investigación</h1>
-                        <p class="vrin-page-subtitle">
-                            En este espacio presentamos nuestros grupos de investigación, equipos multidisciplinarios que generan conocimiento científico y soluciones innovadoras para la sociedad.
-                        </p>
-                    </header>
+            <div class="grupos-topbar grupos-page-toolbar">
+                <div class="search-input-wrapper">
+                    <i class="material-icons search-icon" aria-hidden="true">search</i>
+                    <input type="text" id="grupoSearch" class="form-control search-field" placeholder="Buscar por grupo o coordinador..." aria-label="Buscar por grupo o coordinador">
                 </div>
-                <div class="col-lg-5 col-md-12">
-                    <!-- Topbar: búsqueda + exportar -->
-                    <div class="grupos-topbar">
-                        <div class="search-input-wrapper">
-                            <i class="material-icons search-icon" aria-hidden="true">search</i>
-                            <input type="text" id="grupoSearch" class="form-control search-field" placeholder="Buscar por grupo o coordinador..." aria-label="Buscar por grupo o coordinador">
-                        </div>
-                        <button type="button" id="btnExportarLista" class="vrin-btn vrin-btn--primary grupos-btn-exportar" aria-label="Exportar lista de grupos a CSV">
-                            <i class="material-icons" aria-hidden="true">download</i>
-                            <span>Exportar Lista</span>
-                        </button>
-                    </div>
-                </div>
+                <button type="button" id="btnExportarLista" class="vrin-btn vrin-btn--primary grupos-btn-exportar" aria-label="Exportar lista de grupos a CSV">
+                    <i class="material-icons" aria-hidden="true">download</i>
+                    <span>Exportar Lista</span>
+                </button>
             </div>
 
             <div class="row">
